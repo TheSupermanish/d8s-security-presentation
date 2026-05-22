@@ -27,6 +27,6 @@ export const SLIDES: SlideManifestEntry[] = [
   { id: "ai", label: "AI risk", maxStep: 5, component: AiRiskSlide },
   { id: "rollcall", label: "Roll call", maxStep: 9, component: RollCallSlide },
   { id: "personal", label: "Personal Fixes", maxStep: 6, component: PersonalFixesSlide },
-  { id: "agency", label: "Agency Fixes", maxStep: 6, component: DeveloperFixesSlide },
+  { id: "agency", label: "Agency Fixes", maxStep: 7, component: DeveloperFixesSlide },
   { id: "closing", label: "Close", maxStep: 2, component: ClosingSlide },
 ];

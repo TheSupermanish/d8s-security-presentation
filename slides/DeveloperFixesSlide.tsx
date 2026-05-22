@@ -111,6 +111,13 @@ const FIXES: Fix[] = [
     ],
     demo: <IncidentDemo />,
   },
+  {
+    title: "What D&S is doing about it",
+    body:
+      "Plain truth about where we are today — what we ship, what's rolling out, what's still on the to-do.",
+    apps: [],
+    demo: <DSStatusDemo />,
+  },
 ];
 
 export const DeveloperFixesSlide: React.FC<SlideProps> = ({ step }) => {
@@ -767,6 +774,131 @@ function AiCodeReviewDemo() {
         <span style={{ color: theme.accent, fontWeight: 800 }}>33 tables</span>{" "}
         of duplication, dead joins, and &ldquo;just in case&rdquo; columns. The app
         worked either way — but the reviewed version is the one we ship.
+      </motion.div>
+    </div>
+  );
+}
+
+type DSStatus = "shipping" | "rolling" | "planned";
+
+function DSStatusDemo() {
+  // Pulled directly from the user's answers — honest mix of "we already do this"
+  // and "we're working on it." Each row is a prompt for verbal elaboration.
+  const rows: { icon: string; label: string; status: DSStatus; hint: string }[] = [
+    {
+      icon: "📦",
+      label: "Supply-chain review",
+      status: "shipping",
+      hint: "Pinned versions · Dependabot/Snyk · every PR reviewed.",
+    },
+    {
+      icon: "🤝",
+      label: "Vendor + AI OAuth scopes",
+      status: "shipping",
+      hint: "No \"Allow All\" tool ships without a scope review.",
+    },
+    {
+      icon: "🍪",
+      label: "Session hygiene on client portals",
+      status: "rolling",
+      hint: "Secure + HttpOnly + SameSite=strict landing per project.",
+    },
+    {
+      icon: "🚨",
+      label: "Incident response runbook",
+      status: "rolling",
+      hint: "People in place; documenting the playbook now.",
+    },
+    {
+      icon: "🔐",
+      label: "Passkeys on client portals",
+      status: "planned",
+      hint: "Strong MFA today; passkeys next on the roadmap.",
+    },
+  ];
+
+  const statusStyle = (s: DSStatus) =>
+    s === "shipping"
+      ? { color: theme.success, bg: "rgba(22,163,74,0.12)", border: "rgba(22,163,74,0.40)", label: "Shipping" }
+      : s === "rolling"
+      ? { color: theme.warning, bg: "rgba(234,88,12,0.12)", border: "rgba(234,88,12,0.40)", label: "Rolling out" }
+      : { color: theme.muted, bg: "rgba(15,23,42,0.06)", border: "rgba(15,23,42,0.15)", label: "Roadmap" };
+
+  return (
+    <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 8 }}>
+      <div
+        style={{
+          fontSize: 14,
+          color: theme.muted,
+          letterSpacing: 2,
+          textTransform: "uppercase",
+          fontWeight: 700,
+          marginBottom: 4,
+        }}
+      >
+        Where we are · today
+      </div>
+      {rows.map((r, i) => {
+        const s = statusStyle(r.status);
+        return (
+          <motion.div
+            key={r.label}
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.15 + i * 0.12, duration: 0.3 }}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "auto 1fr auto",
+              alignItems: "center",
+              gap: 14,
+              padding: "10px 14px",
+              background: "rgba(15,23,42,0.03)",
+              border: "1px solid rgba(15,23,42,0.10)",
+              borderRadius: 10,
+            }}
+          >
+            <span style={{ fontSize: 26, lineHeight: 1 }}>{r.icon}</span>
+            <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+              <span style={{ fontSize: 16, fontWeight: 700, color: theme.fg, letterSpacing: -0.3 }}>
+                {r.label}
+              </span>
+              <span style={{ fontSize: 13, color: theme.muted, lineHeight: 1.35 }}>
+                {r.hint}
+              </span>
+            </div>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 800,
+                letterSpacing: 1.5,
+                textTransform: "uppercase",
+                color: s.color,
+                background: s.bg,
+                border: `1px solid ${s.border}`,
+                padding: "4px 10px",
+                borderRadius: 8,
+                whiteSpace: "nowrap",
+                fontFamily: theme.mono,
+              }}
+            >
+              {s.label}
+            </span>
+          </motion.div>
+        );
+      })}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8, duration: 0.4 }}
+        style={{
+          fontSize: 13,
+          color: theme.muted,
+          textAlign: "center",
+          fontStyle: "italic",
+          marginTop: 4,
+        }}
+      >
+        Ask me about any of these.
       </motion.div>
     </div>
   );
